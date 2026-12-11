@@ -31,7 +31,8 @@ html,body{margin:0;height:100%;background:#0b0f17;color:var(--ink);font:16px/1.5
 #top .logo{font-size:22px;margin-right:auto;text-shadow:0 2px 0 #000}
 .pill{pointer-events:auto;font:700 14px "M PLUS 1p",sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;backdrop-filter:blur(6px)}
 .pill:hover{border-color:var(--or2)}
-button{touch-action:manipulation}
+button{touch-action:manipulation}.pill,#top .logo{white-space:nowrap}
+@media(max-width:430px){#top .logo{display:none}#top{justify-content:flex-end}}
 button:focus-visible,input:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
 #hud{position:absolute;top:calc(58px + env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 16px 12px;backdrop-filter:blur(6px);pointer-events:none;min-width:170px}
 #pts{font-family:"Dela Gothic One",sans-serif;font-size:clamp(28px,6vw,40px);line-height:1.05;white-space:nowrap}
@@ -237,7 +238,7 @@ const STAGES=[
   deco:g=>{walls(g,0x34435c,12);const st=M(0x4b5566);for(const s of[-1,1])for(let i=0;i<5;i++){const h=(i+1)*.5;box(g,1,h,18,st,s*(8+i),h/2,7);box(g,.9,.12,18,M([0x1d4ea8,0xd23b3b][i%2]),s*(8+i),h+.06,7);}
    for(let i=0;i<4;i++)for(let j=0;j<3;j++)box(g,2.4,.15,1,E(0xfff7e6,1.4),-6+j*6,11.8,-3+i*6).castShadow=false;
    const ban=tex(512,128,(x,w,h)=>{x.fillStyle='#ff7a1a';x.fillRect(0,0,w,h);x.fillStyle='#1a0b00';x.font='bold 70px "Dela Gothic One",sans-serif';x.textAlign='center';x.fillText('HOOP SHOT',w/2,92);});
-   const b=new THREE.Mesh(new THREE.PlaneGeometry(8,2),new THREE.MeshBasicMaterial({map:ban}));b.position.set(0,9.6,-6.8);g.add(b);}},
+   const b=new THREE.Mesh(new THREE.PlaneGeometry(8,2),new THREE.MeshBasicMaterial({map:ban}));b.position.set(-11.8,6,3);b.rotation.y=PI/2;g.add(b);}},
  {n:'🏙️ 屋上コート',bg:sky('#3d82d6','#9cc7ef','#dbe9f5'),fog:[0xbcd6ee,40,120],hemi:[0xdcecff,0x55606e,.85],sun:[0xffffff,1.25],
   floor:x=>{x.fillStyle='#6c727a';x.fillRect(0,0,1024,1024);grain(x,1024,1024,9000,.08);court(x,'#f4f4f4','rgba(40,110,190,.75)');},
   deco:g=>{city(g,26,[0x7d8b9e,0x9aa6b5,0x5f6d80,0xb5bdc7]);const f=M(0x2a2f36,{metalness:.5});for(let i=-10;i<=10;i+=2){box(g,.06,2.2,.06,f,i,1.1,-4.5);box(g,.06,2.2,.06,f,i,1.1,16);box(g,.06,2.2,.06,f,-10,1.1,i+6);box(g,.06,2.2,.06,f,10,1.1,i+6);}
@@ -287,7 +288,7 @@ let segs=[],si=0,st=0,free=false,fv=new V(),freeT=0,made=false,outcome='';
 const camFrom=new V(),camTo=new V();let camT=1,titleT=0;
 const ARC=[{n:'通常 (自動アーチ)',k:1,core:.35,w:1,sp:1},{n:'高め (直入り◎・速い)',k:1.18,core:.47,w:1,sp:1.15},{n:'低め (緑ゾーン広め)',k:.86,core:.25,w:1.15,sp:1}];
 function camFor(s){return S.view===0?s.pos.clone().add(new V(0,1.65,0)):s.pos.clone().addScaledVector(s.u,2.5).add(new V(0,2.5,0)).addScaledVector(s.side,.55);}
-function holdPos(dip){const s=shot;if(S.view===0)return cam.position.clone().addScaledVector(s.u,-1.0).add(new V(0,-.16-dip,0)).addScaledVector(s.side,.14);return s.pos.clone().add(new V(0,1.95-dip,0)).addScaledVector(s.u,-.25);}
+function holdPos(dip){const s=shot;if(S.view===0)return cam.position.clone().addScaledVector(s.u,-1.35).add(new V(0,-.22-dip,0)).addScaledVector(s.side,.16);return s.pos.clone().add(new V(0,1.95-dip,0)).addScaledVector(s.u,-.25);}
 function newShot(first){let dist,ang;if(first||Math.random()<.18){dist=4.6;ang=0;}else{dist=rnd(3.2,7.8);ang=rnd(-.95,.95);}
  const u=new V(Math.sin(ang),0,Math.cos(ang)),side=new V(Math.cos(ang),0,-Math.sin(ang)),a=ARC[S.arc];
  const zw=Math.max(.05,rnd(.1,.23)*(1.12-dist*.035)*(S.adv?.6:1)*a.w);
