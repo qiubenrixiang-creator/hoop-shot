@@ -31,10 +31,12 @@
 - **視点**：一人称／三人称
 - **上級者設定**：緑ゾーンが小さく、ゲージが速くなる代わりに、ポイントが×1.5になります（ランキングでは名前に★が付きます）
 
-## 共有ランキングの設定（Firebase）
+## 共有ランキング（Firebase）
 
-設定しなくても遊べます。その場合、ランキングはその端末の記録だけになります。
-友だち同士でランキングを共有したいときは、次の手順で設定してください（無料枠の範囲で使えます）。
+共有ランキングはFirebaseプロジェクト `hoop-shot-dwvx6` に接続済みです（Firestore、無料枠で運用）。
+ルールを変えたときは、`firebase deploy --only firestore:rules` で反映できます。
+
+別のFirebaseプロジェクトに切り替えたいときは、次の手順で設定してください。
 
 1. https://console.firebase.google.com/ で新しいプロジェクトを作ります（Googleアナリティクスはオフで構いません）
 2. 左のメニューの「構築」から **Firestore Database** を選び、「データベースを作成」を押します。モードは**本番環境モード**、ロケーションは `asia-northeast1`（東京）がおすすめです
@@ -55,3 +57,4 @@
 | `index.html` | ゲーム本体（Three.js r128 を使用） |
 | `firebase-config.js` | 共有ランキングの接続設定 |
 | `firestore.rules` | Firestore のセキュリティルール |
+| `firebase.json` / `.firebaserc` | Firebase CLI の設定（ルールの反映用） |
